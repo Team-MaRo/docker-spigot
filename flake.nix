@@ -2,7 +2,7 @@
   description = "Spigot Minecraft server — Docker image";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Shared OCI helpers (createdFromDate, fixOciImageHistory, secondsToNanos).
     nix-utils.url = "github:Team-MaRo/nix-utils";
