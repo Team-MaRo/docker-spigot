@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791906082,
-        "narHash": "sha256-w810417Sui09j/Y1DHQbKd5a8LMiPUk31nWPAWx/rm8=",
+        "lastModified": 1796239528,
+        "narHash": "sha256-CFpOopiCYgcj4zZI5qHYVP6oVqEFADyNb28e6MMYW7w=",
         "owner": "Team-MaRo",
         "repo": "nix-utils",
-        "rev": "cdcb2567fd5327e2a0a72fb7dbb3ac67eb45e4d4",
+        "rev": "72ac03a84a33ab340b27082485d66fce1414e735",
         "type": "github"
       },
       "original": {
@@ -42,11 +42,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795925868,
-        "narHash": "sha256-goWatB2okBx/aT52TMG8Q/0k4Jjer+90eTsmaKylD9s=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "113c61690ba6e41a3ad5d24e97c0e34f87667543",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
@@ -71,11 +71,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795504502,
-        "narHash": "sha256-rRLvymQ/4/vaafeU3RNxJ61ug/ZTJa++ozxUgY/tb2c=",
+        "lastModified": 1796222107,
+        "narHash": "sha256-SPpuJi3t2M1Xut+CC5w7GQFZeq2VERB1HKS4AQpqnRA=",
         "owner": "Team-MaRo",
         "repo": "spigot-build",
-        "rev": "de2b6bd54484368a929743a3e2255ea0c5a78233",
+        "rev": "534626ceba76f13bdf8ebb5c951ef7a188d5e04e",
         "type": "github"
       },
       "original": {
