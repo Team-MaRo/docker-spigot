@@ -26,7 +26,7 @@ cd buildtools
 
 echo "Downloading BuildTools…"
 curl -fsSL -o BuildTools.jar \
-    https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar
+    https://github.com/SpigotMC/BuildTools/releases/latest/download/BuildTools.jar
 
 echo "Building the latest Spigot to produce spigot-api (this takes a while)…"
 java -Xmx2G -jar BuildTools.jar --rev latest --compile spigot
