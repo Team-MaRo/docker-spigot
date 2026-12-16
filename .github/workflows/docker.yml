@@ -152,7 +152,8 @@ jobs:
       matrix:
         include: ${{ fromJson(needs.matrix.outputs.docker_build_matrix) }}
 
-    name: Build spigot:${{ matrix.spigot }} (${{ matrix.arch }})
+    # A pull request builds only the newest version: a fixed name, for the branch rules to require.
+    name: Build spigot:${{ github.event_name == 'pull_request' && 'latest' || matrix.spigot }} (${{ matrix.arch }})
 
     steps:
       - name: Checkout
