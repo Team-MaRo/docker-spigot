@@ -121,7 +121,7 @@ jobs:
           esac
 
           # Multi-arch: expand version → (version × arch) on native runners.
-          arch_meta='{"amd64":{"runner":"ubuntu-24.04","nix_system":"x86_64-linux"},"arm64":{"runner":"ubuntu-24.04-arm","nix_system":"aarch64-linux"}}'
+          arch_meta='{"amd64":{"runner":"ubuntu-latest","nix_system":"x86_64-linux"},"arm64":{"runner":"ubuntu-26.04-arm","nix_system":"aarch64-linux"}}'
           docker_build_matrix="$(jq -nc --argjson v "$docker_matrix" --argjson meta "$arch_meta" \
             '[ $v[] as $ver | ($meta | keys[]) as $arch | $ver + {arch: $arch} + $meta[$arch] ]')"
           arch_list="$(printf '%s' "$arch_meta" | jq -r 'keys | join(" ")')"
@@ -228,7 +228,7 @@ jobs:
       contents: read
       id-token: write
       packages: write
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
@@ -375,7 +375,7 @@ jobs:
       id-token: write
       attestations: write
       packages: write
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
