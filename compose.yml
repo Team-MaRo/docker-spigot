@@ -1,3 +1,4 @@
+# Test of the labeler, not to be merged.
 # Local run/test compose for an image you BUILT AND LOADED yourself. The image is
 # built with Nix (no Dockerfile), so compose can't build it — build the tarball
 # and load it first, then point IMAGE at that tag:
