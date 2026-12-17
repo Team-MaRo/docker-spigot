@@ -1,3 +1,4 @@
+# Test of the shared workflows, not to be merged.
 # https://docs.github.com/code-security/reference/supply-chain-security/dependabot-options-reference
 # Note: unique combination of 'package-ecosystem', 'directory', and 'target-branch'
 
