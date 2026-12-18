@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # keepalive pushes an empty commit to master
+  contents: read
   actions: write # to dispatch the docker workflow
 
 jobs:
@@ -142,24 +142,3 @@ jobs:
             echo "$reason image → dispatching image rebuild"
             gh workflow run docker.yml --ref master -f version="$version"
           fi
-
-      # GitHub auto-disables scheduled workflows after 60 days with no repository
-      # activity. If master's tip is older than the threshold, push one empty
-      # commit to re-arm them. Only on the scheduled run. Uses GITHUB_TOKEN (a bot
-      # push won't loop-trigger).
-      - name: Keepalive (prevent workflow auto-disable)
-        if: always() && github.event_name == 'schedule'
-        env:
-          KEEPALIVE_THRESHOLD_DAYS: '50'
-          KEEPALIVE_MESSAGE: 'chore: keepalive'
-        run: |
-          set -euo pipefail
-          last_epoch="$(git log -1 --pretty=%ct)"
-          age_days=$(( ( $(date +%s) - last_epoch ) / 86400 ))
-          if [ "$age_days" -lt "$KEEPALIVE_THRESHOLD_DAYS" ]; then
-            echo "last commit ${age_days}d ago (< ${KEEPALIVE_THRESHOLD_DAYS}d threshold) — no keepalive needed"
-            exit 0
-          fi
-          echo "last commit ${age_days}d ago — pushing keepalive commit"
-          git commit --allow-empty -m "$KEEPALIVE_MESSAGE"
-          git push origin HEAD:master
