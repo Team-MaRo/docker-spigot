@@ -16,4 +16,3 @@ jobs:
     uses: Team-MaRo/.github/.github/workflows/dockerhub-description.yml@master
     secrets:
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-      DOCKERHUB_USER_TOKEN: ${{ secrets.DOCKERHUB_USER_TOKEN }}
