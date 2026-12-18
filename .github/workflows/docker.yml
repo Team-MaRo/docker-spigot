@@ -69,6 +69,9 @@ jobs:
             experimental-features = nix-command flakes
             accept-flake-config = true
 
+      - name: Add the shared scripts
+        uses: Team-MaRo/.github/actions/scripts@master
+
       - name: Compute matrix
         id: compute
         env:
@@ -108,7 +111,7 @@ jobs:
             missing)
               # Already published = tags on Docker Hub; (re)build the rest plus
               # the newest N as a safety net.
-              have="$(bash .github/scripts/dockerhub-tags.sh "$IMAGE_NAME")"
+              have="$(docker-hub-tags.sh --allow-missing "$IMAGE_NAME" | jq -c '[.[].tags[]]')"
               docker_matrix="$(printf '%s' "$full" | jq -c --argjson have "$have" --argjson n "$NEWEST_N" \
                 "( $SORT ) as \$s | ( [ \$s[] | select(.spigot | IN(\$have[]) | not) ] + [ limit(\$n; (\$s | reverse | .[])) ] ) | unique_by(.spigot) | $SORT")" ;;
             *)
