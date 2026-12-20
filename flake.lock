@@ -71,11 +71,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797609730,
-        "narHash": "sha256-LIadhWJpPy3SmccPatBhvH5sOk+bB+b50gNGYE+l5o8=",
+        "lastModified": 1797780655,
+        "narHash": "sha256-xrT/9J8lx7iMkWQmLZD8/g56pLOoJfMW9CxmA6upNAM=",
         "owner": "Team-MaRo",
         "repo": "spigot-build",
-        "rev": "abbe83d233c38ad6921ad01443e8766b7b8b16b3",
+        "rev": "0ccb27c1d66054df2998066b43d698523b71ca65",
         "type": "github"
       },
       "original": {
